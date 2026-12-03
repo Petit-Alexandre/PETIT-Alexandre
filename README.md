@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/Petit-Alexandre/External-Links-Container">
-    <img src="assets/external-links-container.png" width="640" alt="External Links Container: links from other apps, isolated and auto-cleared. Firefox and Zen Browser extension.">
+    <img src="assets/external-links-container.png" width="48%" alt="External Links Container: links from other apps, isolated and auto-cleared. Firefox and Zen Browser extension.">
   </a>
 </p>
 
