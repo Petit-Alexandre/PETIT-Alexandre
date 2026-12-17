@@ -1,10 +1,9 @@
 // Draws every card (light + dark) into profile/cards/ and writes README.md
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import { Card, CW, esc, r2, pathSquares, wrap, ramp } from './lib/svg.mjs';
+import { Card, CW, esc, r2, pathSquares, wrap } from './lib/svg.mjs';
 import { pixelText } from './lib/pixelfont.mjs';
 import { icon } from './lib/icons.mjs';
-import { faceGrid, N as FACE } from './lib/face.mjs';
 import { rng, loadData, streaks, langSquares, monthName, range, fmt } from './lib/data.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -12,30 +11,13 @@ const config = JSON.parse(fs.readFileSync(new URL('profile/config.json', root), 
 const data = loadData(root);
 const cardsDir = new URL('profile/cards/', root);
 
-const photoFile = [new URL(config.photo || 'x', root), new URL('profile/data/avatar', root)].find((f) => fs.existsSync(f));
-const face = await faceGrid(photoFile ? fs.readFileSync(photoFile) : null);
-
 const seedOf = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const per = (off) => config.period + off; // every card loops every 12 to 14 seconds
 
-// ---------- 1. header 1280x420 ----------
+// ---------- 1. header 1280x360 ----------
 function header(c) {
-  const dark = c.mode === 'dark';
-  const shades = dark ? ramp([c.theme.q[1], c.theme.q[2], c.theme.q[3], c.theme.q[4]], 7) : ramp([c.theme.q[1], c.theme.q[2], c.theme.q[3], c.theme.q[4]], 7).reverse();
-  // dark: bright pixels get the brightest shade; light: dark pixels get the darkest shade
-  const P = 8.5, S = 7, X0 = 40, Y0 = 40;
-  const empty = [], shaded = [];
-  for (let i = 0; i < FACE * FACE; i++) {
-    const x = X0 + (i % FACE) * P, y = Y0 + Math.floor(i / FACE) * P;
-    if (face[i] === null) empty.push([x + 0.5, y + 0.5]);
-    else shaded.push([x + 0.5, y + 0.5, Math.min(6, Math.round(face[i] * 6)), (i % FACE) + Math.floor(i / FACE)]);
-  }
-  c.extraCss = shades.map((s, i) => `.f${i}{fill:${s}}`).join('');
-  c.add(pathSquares(empty, S, 's0'));
-  for (const [x, y, t, d] of shaded) c.add(`<rect class="f${t} ${c.anim.cls('pop', d * 0.022)}" x="${r2(x)}" y="${r2(y)}" width="${S}" height="${S}" rx="1.6"/>`);
-
-  // name grid: random contribution graph, then the name lights up left to right
-  const COLS = 44, ROWS = 11, GP = 18, GS = 16, GX = 440, GY = 48;
+  // name on a contribution-style grid: random graph first, then the name lights up left to right
+  const COLS = 92, ROWS = 12, GP = 13, GS = 11, GX = 40, GY = 44;
   const name = pixelText(config.name);
   const ox = Math.floor((COLS - name.cols) / 2), oy = 2;
   const r = rng(seedOf(config.github));
@@ -45,14 +27,14 @@ function header(c) {
     bg[v < 0.55 ? 0 : v < 0.82 ? 1 : 2].push([GX + col * GP, GY + row * GP]);
   }
   bg.forEach((cells, i) => c.add(pathSquares(cells, GS, `s${i}`)));
-  for (const [x, y] of name.cells) c.add(c.sq(GX + (x + ox) * GP, GY + (y + oy) * GP, GS, 'q4', c.anim.cls('pop', 0.6 + x * 0.034), 2.5));
-  for (const [x, y] of name.cells) c.add(c.sq(GX + (x + ox) * GP, GY + (y + oy) * GP, GS, 'sw', c.anim.glow(2.5 + x * 0.04), 2.5));
+  for (const [x, y] of name.cells) c.add(c.sq(GX + (x + ox) * GP, GY + (y + oy) * GP, GS, 'q4', c.anim.cls('pop', 0.5 + x * 0.02), 2));
+  for (const [x, y] of name.cells) c.add(c.sq(GX + (x + ox) * GP, GY + (y + oy) * GP, GS, 'sw', c.anim.glow(2.5 + x * 0.025), 2));
 
-  c.add(c.text(GX, 316, config.role, { size: 28, weight: 700 }));
-  c.add(c.text(GX, 352, config.tagline, { size: 18, cls: 'm' }));
-  c.add(c.sq(GX, 372, 12, 'q3'));
-  c.add(c.text(GX + 24, 383, config.location, { size: 16, cls: 'm' }));
-  c.add(c.text(1240, 383, `@${config.github}`, { size: 14, cls: 'm', anchor: 'end' }));
+  c.add(c.text(GX, 252, config.role, { size: 30, weight: 700 }));
+  c.add(c.text(GX, 290, config.tagline, { size: 18, cls: 'm' }));
+  c.add(c.sq(GX, 316, 12, 'q3'));
+  c.add(c.text(GX + 24, 327, config.location, { size: 16, cls: 'm' }));
+  c.add(c.text(1240, 327, `@${config.github}`, { size: 14, cls: 'm', anchor: 'end' }));
 }
 
 // ---------- 2. about: git log --graph ----------
@@ -175,9 +157,11 @@ function project(c, p) {
     c.add(`<g class="${c.anim.cls('fade', 0.8 + i * 0.2)}"><rect x="${r2(x)}" y="170" width="${r2(w)}" height="26" rx="5" fill="none" stroke="${c.theme.q[3]}"/>${c.text(x + w / 2, 187, tag, { size: 12, anchor: 'middle' })}</g>`);
     x += w + 10;
   });
-  c.extraCss = `.lang{fill:${p.color}}`;
-  c.add(c.sq(32, 207, 12, 'lang', c.anim.cls('pop', 1.2), 2.5));
-  c.add(c.text(52, 218, p.language, { size: 14 }));
+  if (p.language) {
+    c.extraCss = `.lang{fill:${p.color}}`;
+    c.add(c.sq(32, 207, 12, 'lang', c.anim.cls('pop', 1.2), 2.5));
+    c.add(c.text(52, 218, p.language, { size: 14 }));
+  }
 }
 
 // ---------- 8. links ----------
@@ -201,7 +185,7 @@ function footer(c) {
 
 // ---------- build ----------
 const cards = [
-  { id: 'header', w: 1280, h: 420, off: 0, title: `${config.name}, ${config.role}, ${config.location}`, draw: header },
+  { id: 'header', w: 1280, h: 360, off: 0, title: `${config.name}, ${config.role}, ${config.location}`, draw: header },
   { id: 'about', w: 1280, h: 260, off: -1, title: 'About: recent work as a git log', draw: about },
   { id: 'stack', w: 1280, h: 540, off: 1, title: 'Tech stack', draw: stack },
   { id: 'stats', w: 630, h: 400, off: -0.5, title: 'GitHub stats as towers of blocks', draw: stats, sample: true },
@@ -231,12 +215,12 @@ const pic = (id, alt, width, href) => {
 };
 const block = (...p) => `<p align="center">\n${p.join('\n')}\n</p>\n`;
 const readme = [
-  block(pic('header', `${config.name}, ${config.role}, ${config.location}. A pixel portrait next to the name drawn on a contribution-style grid.`, '100%')),
+  block(pic('header', `${config.name}, ${config.role}, ${config.location}. The name is drawn in pixels on a contribution-style grid.`, '100%')),
   block(pic('about', `Recent work shown as a git log: ${config.about.map((a) => a.message).join('; ')}.`, '100%')),
   block(pic('stack', `Tech stack: ${config.stack.map((s) => s.name).join(', ')}.`, '100%')),
   block(pic('stats', 'GitHub stats as towers of blocks: commits, pull requests, issues, stars and repositories.', '49%'), pic('languages', 'Language share of my public code, one square per percent.', '49%')),
   block(pic('streak', 'Contribution graph for the last year with total contributions, current streak and longest streak.', '100%')),
-  block(pic('projects', 'Projects', '100%'), ...config.projects.map((p, i) => pic(`project-${i + 1}`, `${p.name}: ${p.description} Tags: ${p.tags.join(', ')}.`, '49%', p.private ? null : p.url))),
+  block(pic('projects', 'Projects', '100%'), ...config.projects.map((p, i) => pic(`project-${i + 1}`, `${p.name}: ${p.description} ${p.tags.length ? 'Tags: ' + p.tags.join(', ') + '.' : ''}`.trim(), '49%', p.private ? null : p.url))),
   block(...config.links.map((l, i) => pic(`link-${i + 1}`, `${l.label}: ${l.sub}`, '23%', l.url))),
   block(pic('footer', 'git push origin main, everything up-to-date.', '100%')),
 ].join('\n');

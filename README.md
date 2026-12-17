@@ -1,9 +1,9 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="Alex P., Systems &amp; Network Engineer, telecom, France. A pixel portrait next to the name drawn on a contribution-style grid." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="Alexandre PETIT, Systems &amp; Network Engineer, telecom, France. The name is drawn in pixels on a contribution-style grid." width="100%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Recent work shown as a git log: feat: build Antima, a Claude Code workflow plugin; learn: BGP and Django REST; ship: External Links Container 2.0 for Firefox and Zen." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Recent work shown as a git log: feat: work on a private project (Antima); learn: BGP and Django REST; ship: External Links Container 2.0 for Firefox and Zen." width="100%"></picture>
 </p>
 
 <p align="center">
@@ -23,8 +23,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" alt="Projects" width="100%"></picture>
 <a href="https://github.com/Petit-Alexandre/External-Links-Container"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" alt="External-Links-Container: Open links from other apps in a self-cleaning container. Built for Zen Browser's Little Zen windows. Tags: firefox, zen-browser, extension." width="49%"></picture></a>
 <a href="https://github.com/Petit-Alexandre/PETIT-Alexandre"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" alt="PETIT-Alexandre: This profile: every card is an animated SVG made of squares, rebuilt daily from my GitHub data. Tags: svg, github-actions, node." width="49%"></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" alt="Antima: A Claude Code plugin that splits an idea into tested features and checks each one before commit. Tags: claude-code, automation, testing." width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" alt="Lg-os: Scripts to back up and de-bloat an LG webOS TV over SSH, with a restore path for every change. Tags: webos, ssh, privacy." width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" alt="Antima: A private repository, not shared publicly for now." width="49%"></picture>
 </p>
 
 <p align="center">
