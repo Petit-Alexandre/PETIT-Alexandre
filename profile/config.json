@@ -74,7 +74,7 @@
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/apetit01/", "sub": "linkedin.com/in/apetit01", "icon": "siLinkedin", "fallback": "in" }
   ],
   "theme": {
-    "light": { "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A", "q": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"] },
-    "dark": { "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B", "q": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"] }
+    "light": { "card": "#EEF4FB", "border": "#CFDCEA", "text": "#0B1624", "muted": "#55697F", "q": ["#DDE7F1", "#BBD3F5", "#78A8F0", "#1470E1", "#0B3F9A"] },
+    "dark": { "card": "#090E14", "border": "#1A2634", "text": "#EEF4FB", "muted": "#8FA3BA", "q": ["#0F1822", "#0D2A5A", "#124A9A", "#1470E1", "#5AA2FF"] }
   }
 }

@@ -25,8 +25,8 @@ Never edit `README.md` or `profile/cards/` by hand: render overwrites them.
 
 ## Colours (light / dark)
 
-Card `#FBF3EC` / `#140A0B`, border `#EAD3CC` / `#2E1A1C`, text `#1E0B0C` / `#FBF3EC`, muted `#7A5E5A` / `#A98F8B`.
-Squares, empty to full: `#F1E2DD #F7C6BF #F08A80 #E1141A #9A0B10` / `#24100F #5A0D12 #9A1218 #E1141A #FF5A5E`.
+Card `#EEF4FB` / `#090E14`, border `#CFDCEA` / `#1A2634`, text `#0B1624` / `#EEF4FB`, muted `#55697F` / `#8FA3BA`.
+Squares, empty to full: `#DDE7F1 #BBD3F5 #78A8F0 #1470E1 #0B3F9A` / `#0F1822 #0D2A5A #124A9A #1470E1 #5AA2FF`.
 To change the accent, rebuild these five shades in `theme` of the config.
 
 ## Sizes
