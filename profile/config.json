@@ -1,39 +1,116 @@
 {
   "github": "Petit-Alexandre",
-  "name": "Alex P.",
+  "name": "Alexandre PETIT",
   "role": "Systems & Network Engineer, telecom",
   "tagline": "I also build tools and side projects.",
   "location": "France",
-  "photo": "profile/photo.jpg",
   "period": 13,
   "about": [
-    { "message": "feat: build Antima, a Claude Code workflow plugin", "date": "2026-12-17" },
-    { "message": "learn: BGP and Django REST", "date": "2026-12-14" },
-    { "message": "ship: External Links Container 2.0 for Firefox and Zen", "date": "2026-11-20" }
+    {
+      "message": "feat: work on a private project (Antima)",
+      "date": "2026-12-17"
+    },
+    {
+      "message": "learn: BGP and Django REST",
+      "date": "2026-12-14"
+    },
+    {
+      "message": "ship: External Links Container 2.0 for Firefox and Zen",
+      "date": "2026-11-20"
+    }
   ],
   "stack": [
-    { "name": "Linux", "icon": "siLinux" },
-    { "name": "Bash", "icon": "siGnubash" },
-    { "name": "Docker", "icon": "siDocker" },
-    { "name": "Kubernetes", "icon": "siKubernetes" },
-    { "name": "Nginx", "icon": "siNginx" },
-    { "name": "Grafana", "icon": "siGrafana" },
-    { "name": "Kafka", "icon": "siApachekafka" },
-    { "name": "Git", "icon": "siGit" },
-    { "name": "AWS", "icon": "siAmazonwebservices", "fallback": "cloud" },
-    { "name": "Azure", "icon": "siMicrosoftazure", "fallback": "cloud" },
-    { "name": "Google Cloud", "icon": "siGooglecloud" },
-    { "name": "Firebase", "icon": "siFirebase" },
-    { "name": "Python", "icon": "siPython" },
-    { "name": "Django", "icon": "siDjango" },
-    { "name": "Node.js", "icon": "siNodedotjs" },
-    { "name": "TypeScript", "icon": "siTypescript" },
-    { "name": "Rust", "icon": "siRust" },
-    { "name": "C++", "icon": "siCplusplus" },
-    { "name": "C#", "icon": "siCsharp", "fallback": "code" },
-    { "name": "PHP", "icon": "siPhp" },
-    { "name": "Svelte", "icon": "siSvelte" },
-    { "name": "Blender", "icon": "siBlender" }
+    {
+      "name": "Linux",
+      "icon": "siLinux"
+    },
+    {
+      "name": "Bash",
+      "icon": "siGnubash"
+    },
+    {
+      "name": "Docker",
+      "icon": "siDocker"
+    },
+    {
+      "name": "Kubernetes",
+      "icon": "siKubernetes"
+    },
+    {
+      "name": "Nginx",
+      "icon": "siNginx"
+    },
+    {
+      "name": "Grafana",
+      "icon": "siGrafana"
+    },
+    {
+      "name": "Kafka",
+      "icon": "siApachekafka"
+    },
+    {
+      "name": "Git",
+      "icon": "siGit"
+    },
+    {
+      "name": "AWS",
+      "icon": "siAmazonwebservices",
+      "fallback": "cloud"
+    },
+    {
+      "name": "Azure",
+      "icon": "siMicrosoftazure",
+      "fallback": "cloud"
+    },
+    {
+      "name": "Google Cloud",
+      "icon": "siGooglecloud"
+    },
+    {
+      "name": "Firebase",
+      "icon": "siFirebase"
+    },
+    {
+      "name": "Python",
+      "icon": "siPython"
+    },
+    {
+      "name": "Django",
+      "icon": "siDjango"
+    },
+    {
+      "name": "Node.js",
+      "icon": "siNodedotjs"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "Rust",
+      "icon": "siRust"
+    },
+    {
+      "name": "C++",
+      "icon": "siCplusplus"
+    },
+    {
+      "name": "C#",
+      "icon": "siCsharp",
+      "fallback": "code"
+    },
+    {
+      "name": "PHP",
+      "icon": "siPhp"
+    },
+    {
+      "name": "Svelte",
+      "icon": "siSvelte"
+    },
+    {
+      "name": "Blender",
+      "icon": "siBlender"
+    }
   ],
   "projects": [
     {
@@ -42,7 +119,11 @@
       "description": "Open links from other apps in a self-cleaning container. Built for Zen Browser's Little Zen windows.",
       "language": "JavaScript",
       "color": "#f1e05a",
-      "tags": ["firefox", "zen-browser", "extension"]
+      "tags": [
+        "firefox",
+        "zen-browser",
+        "extension"
+      ]
     },
     {
       "name": "PETIT-Alexandre",
@@ -50,31 +131,60 @@
       "description": "This profile: every card is an animated SVG made of squares, rebuilt daily from my GitHub data.",
       "language": "JavaScript",
       "color": "#f1e05a",
-      "tags": ["svg", "github-actions", "node"]
+      "tags": [
+        "svg",
+        "github-actions",
+        "node"
+      ]
     },
     {
       "name": "Antima",
       "private": true,
-      "description": "A Claude Code plugin that splits an idea into tested features and checks each one before commit.",
-      "language": "Shell",
-      "color": "#89e051",
-      "tags": ["claude-code", "automation", "testing"]
-    },
-    {
-      "name": "Lg-os",
-      "private": true,
-      "description": "Scripts to back up and de-bloat an LG webOS TV over SSH, with a restore path for every change.",
-      "language": "Shell",
-      "color": "#89e051",
-      "tags": ["webos", "ssh", "privacy"]
+      "description": "A private repository, not shared publicly for now.",
+      "tags": []
     }
   ],
   "links": [
-    { "label": "GitHub", "url": "https://github.com/Petit-Alexandre", "sub": "github.com/Petit-Alexandre", "icon": "siGithub" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/apetit01/", "sub": "linkedin.com/in/apetit01", "icon": "siLinkedin", "fallback": "in" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Petit-Alexandre",
+      "sub": "github.com/Petit-Alexandre",
+      "icon": "siGithub"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/apetit01/",
+      "sub": "linkedin.com/in/apetit01",
+      "icon": "siLinkedin",
+      "fallback": "in"
+    }
   ],
   "theme": {
-    "light": { "card": "#EEF4FB", "border": "#CFDCEA", "text": "#0B1624", "muted": "#55697F", "q": ["#DDE7F1", "#BBD3F5", "#78A8F0", "#1470E1", "#0B3F9A"] },
-    "dark": { "card": "#090E14", "border": "#1A2634", "text": "#EEF4FB", "muted": "#8FA3BA", "q": ["#0F1822", "#0D2A5A", "#124A9A", "#1470E1", "#5AA2FF"] }
+    "light": {
+      "card": "#EEF4FB",
+      "border": "#CFDCEA",
+      "text": "#0B1624",
+      "muted": "#55697F",
+      "q": [
+        "#DDE7F1",
+        "#BBD3F5",
+        "#78A8F0",
+        "#1470E1",
+        "#0B3F9A"
+      ]
+    },
+    "dark": {
+      "card": "#090E14",
+      "border": "#1A2634",
+      "text": "#EEF4FB",
+      "muted": "#8FA3BA",
+      "q": [
+        "#0F1822",
+        "#0D2A5A",
+        "#124A9A",
+        "#1470E1",
+        "#5AA2FF"
+      ]
+    }
   }
 }

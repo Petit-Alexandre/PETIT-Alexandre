@@ -124,14 +124,3 @@ export function wrap(str, max) {
   if (cur) lines.push(cur);
   return lines;
 }
-
-const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
-export function ramp(stops, n) {
-  const rgb = stops.map(hex);
-  return Array.from({ length: n }, (_, i) => {
-    const f = (i / (n - 1)) * (rgb.length - 1);
-    const a = Math.min(Math.floor(f), rgb.length - 2);
-    const m = f - a;
-    return '#' + rgb[a].map((v, k) => Math.round(v + (rgb[a + 1][k] - v) * m).toString(16).padStart(2, '0')).join('');
-  });
-}

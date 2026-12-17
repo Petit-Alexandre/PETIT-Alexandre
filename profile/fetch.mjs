@@ -11,7 +11,7 @@ if (!token) {
 
 const query = `query($login: String!) {
   user(login: $login) {
-    login name avatarUrl
+    login name
     followers { totalCount }
     pullRequests { totalCount }
     issues { totalCount }
@@ -66,6 +66,4 @@ const out = {
 const dir = new URL('profile/data/', root);
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(new URL('github.json', dir), JSON.stringify(out));
-const av = await fetch(u.avatarUrl + (u.avatarUrl.includes('?') ? '&' : '?') + 's=400');
-if (av.ok) fs.writeFileSync(new URL('avatar', dir), Buffer.from(await av.arrayBuffer()));
 console.log(`Saved ${out.calendar.days.length} days, ${out.languages.length} languages, ${out.totals.repos} repos.`);
